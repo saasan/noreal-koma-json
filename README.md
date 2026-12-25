@@ -6,12 +6,12 @@
 ## JSON Schemaでのバリデーション
 
 ```shell
-# ajv-cliのインストール
-sudo npm install -g ajv-cli ajv-formats
+# check-jsonschemaのインストール
+pipx install check-jsonschema
 # 1ファイルのバリデーション
-ajv validate -c ajv-formats -s schema.json -d 202408/noreal_koma-1822589276636303396-01-20240811200200.json
+check-jsonschema --schemafile schema.json 202408/noreal_koma-1822589276636303396-01-20240811200200.json
 # 複数ファイルのバリデーション
-find 202408 -type f -name '*.json' -print0 | xargs -0 -n1 ajv validate -c ajv-formats -s schema.json -d
+find 202408 -type f -name '*.json' -print0 | xargs -0 -r check-jsonschema --schemafile schema.json
 ```
 
 ## 空の要素を削除してJSONファイルを結合
